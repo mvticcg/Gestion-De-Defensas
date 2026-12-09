@@ -1,10 +1,11 @@
-module elpepe.cl.examenfinal {
+module cl.gestiondefensas {
     requires javafx.controls;
     requires javafx.fxml;
 
-    requires org.controlsfx.controls;
-    requires net.synedra.validatorfx;
+    opens cl.gestiondefensas to javafx.fxml;
+    opens cl.gestiondefensas.model to javafx.fxml;
 
-    opens elpepe.cl.examenfinal to javafx.fxml;
-    exports elpepe.cl.examenfinal;
+    exports cl.gestiondefensas;
+    exports cl.gestiondefensas.model;
+    exports cl.gestiondefensas.dao;
 }

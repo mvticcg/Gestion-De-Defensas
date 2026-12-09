@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DefensaProyecto {
+    private int id;
     private String tituloProyecto;
     private LocalDateTime fechaHora;
     private Semestre semestre;
@@ -21,6 +22,14 @@ public class DefensaProyecto {
         if (participante != null) {
             participantes.add(participante);
         }
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTituloProyecto() {

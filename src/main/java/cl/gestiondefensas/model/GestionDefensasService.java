@@ -1,32 +1,59 @@
 package cl.gestiondefensas.model;
 
-import java.util.ArrayList;
+import cl.gestiondefensas.dao.DefensaDao;
+
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class GestionDefensasService {
-    private final List<DefensaProyecto> defensas = new ArrayList<>();
+    private final DefensaDao defensaDao;
+
+    public GestionDefensasService(DefensaDao defensaDao) {
+        if (defensaDao == null) {
+            throw new IllegalArgumentException("El DAO de defensas no puede ser nulo.");
+        }
+        this.defensaDao = defensaDao;
+    }
 
     public void registrarDefensa(DefensaProyecto defensa) {
-        if (defensa == null) {
-            throw new IllegalArgumentException("La defensa no puede ser nula.");
+        validarDefensa(defensa);
+        defensaDao.insertar(defensa);
+    }
+
+    public void actualizarDefensa(DefensaProyecto defensa) {
+        validarDefensa(defensa);
+        defensaDao.actualizar(defensa);
+    }
+
+    public void eliminarDefensa(int idDefensa) {
+        if (idDefensa <= 0) {
+            throw new IllegalArgumentException("El ID de la defensa debe ser mayor que cero.");
         }
-        if (defensa.getTituloProyecto() == null || defensa.getTituloProyecto().isBlank()) {
-            throw new IllegalArgumentException("El título del proyecto es obligatorio.");
-        }
-        defensas.add(defensa);
+        defensaDao.eliminar(idDefensa);
     }
 
     public List<DefensaProyecto> listarDefensas() {
-        return new ArrayList<>(defensas);
+        return defensaDao.listarTodas();
     }
 
     public List<DefensaProyecto> filtrarPorSemestre(Semestre semestre) {
         if (semestre == null) {
             return listarDefensas();
         }
-        return defensas.stream()
-                .filter(d -> d.getSemestre() == semestre)
-                .collect(Collectors.toList());
+        return defensaDao.buscarPorSemestre(semestre);
+    }
+
+    private void validarDefensa(DefensaProyecto defensa) {
+        if (defensa == null) {
+            throw new IllegalArgumentException("La defensa no puede ser nula.");
+        }
+        if (defensa.getTituloProyecto() == null || defensa.getTituloProyecto().isBlank()) {
+            throw new IllegalArgumentException("El título del proyecto es obligatorio.");
+        }
+        if (defensa.getFechaHora() == null) {
+            throw new IllegalArgumentException("La fecha y hora son obligatorias.");
+        }
+        if (defensa.getSemestre() == null) {
+            throw new IllegalArgumentException("El semestre es obligatorio.");
+        }
     }
 }
