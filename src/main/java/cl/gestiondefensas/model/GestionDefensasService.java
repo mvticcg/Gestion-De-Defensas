@@ -1,17 +1,21 @@
 package cl.gestiondefensas.model;
 
 import cl.gestiondefensas.dao.DefensaDao;
+import cl.gestiondefensas.dao.OracleDefensaDao;
 
 import java.util.List;
+import java.util.Objects;
 
 public class GestionDefensasService {
+
     private final DefensaDao defensaDao;
 
+    public GestionDefensasService() {
+        this(new OracleDefensaDao());
+    }
+
     public GestionDefensasService(DefensaDao defensaDao) {
-        if (defensaDao == null) {
-            throw new IllegalArgumentException("El DAO de defensas no puede ser nulo.");
-        }
-        this.defensaDao = defensaDao;
+        this.defensaDao = Objects.requireNonNull(defensaDao, "El DAO no puede ser nulo");
     }
 
     public void registrarDefensa(DefensaProyecto defensa) {
@@ -21,6 +25,9 @@ public class GestionDefensasService {
 
     public void actualizarDefensa(DefensaProyecto defensa) {
         validarDefensa(defensa);
+        if (defensa.getId() <= 0) {
+            throw new IllegalArgumentException("El ID de la defensa debe ser mayor que cero para actualizar.");
+        }
         defensaDao.actualizar(defensa);
     }
 
@@ -50,7 +57,7 @@ public class GestionDefensasService {
             throw new IllegalArgumentException("El título del proyecto es obligatorio.");
         }
         if (defensa.getFechaHora() == null) {
-            throw new IllegalArgumentException("La fecha y hora son obligatorias.");
+            throw new IllegalArgumentException("La fecha y hora de la defensa es obligatoria.");
         }
         if (defensa.getSemestre() == null) {
             throw new IllegalArgumentException("El semestre es obligatorio.");

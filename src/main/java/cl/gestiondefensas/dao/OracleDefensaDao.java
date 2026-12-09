@@ -27,7 +27,7 @@ public class OracleDefensaDao implements DefensaDao {
             ps = conn.prepareStatement(sql);
             ps.setString(1, defensa.getTituloProyecto());
             ps.setTimestamp(2, Timestamp.valueOf(defensa.getFechaHora()));
-            ps.setString(3, defensa.getSemestre().name());
+            ps.setString(3, defensa.getSemestre().getCodigo());
 
             int filas = ps.executeUpdate();
             if (filas == 0) {
@@ -58,7 +58,7 @@ public class OracleDefensaDao implements DefensaDao {
             ps = conn.prepareStatement(sql);
             ps.setString(1, defensa.getTituloProyecto());
             ps.setTimestamp(2, Timestamp.valueOf(defensa.getFechaHora()));
-            ps.setString(3, defensa.getSemestre().name());
+            ps.setString(3, defensa.getSemestre().getCodigo());
             ps.setInt(4, defensa.getId());
 
             int filas = ps.executeUpdate();
@@ -144,7 +144,7 @@ public class OracleDefensaDao implements DefensaDao {
         try {
             conn = ConexionOracle.obtenerConexion();
             ps = conn.prepareStatement(sql);
-            ps.setString(1, semestre.name());
+            ps.setString(1, semestre.getCodigo());
             rs = ps.executeQuery();
 
             while (rs.next()) {
@@ -166,7 +166,7 @@ public class OracleDefensaDao implements DefensaDao {
         Timestamp ts = rs.getTimestamp("fecha_hora");
         String codigoSemestre = rs.getString("codigo");
 
-        Semestre semestre = Semestre.valueOf(codigoSemestre);
+        Semestre semestre = Semestre.fromCodigo(codigoSemestre);
         DefensaProyecto defensa = new DefensaProyecto(titulo, ts.toLocalDateTime(), semestre);
         defensa.setId(id);
         return defensa;
