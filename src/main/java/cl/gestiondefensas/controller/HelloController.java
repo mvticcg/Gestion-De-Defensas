@@ -1,4 +1,4 @@
-package elpepe.cl.examenfinal;
+package cl.gestiondefensas.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
