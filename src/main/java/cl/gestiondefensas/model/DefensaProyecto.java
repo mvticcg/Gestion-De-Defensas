@@ -2,6 +2,7 @@ package cl.gestiondefensas.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class DefensaProyecto {
@@ -9,12 +10,14 @@ public class DefensaProyecto {
     private String tituloProyecto;
     private LocalDateTime fechaHora;
     private Semestre semestre;
+    private EstadoDefensa estado;
     private List<ParticipanteDefensa> participantes;
 
     public DefensaProyecto(String tituloProyecto, LocalDateTime fechaHora, Semestre semestre) {
         this.tituloProyecto = tituloProyecto;
         this.fechaHora = fechaHora;
         this.semestre = semestre;
+        this.estado = EstadoDefensa.PROGRAMADA;
         this.participantes = new ArrayList<>();
     }
 
@@ -56,7 +59,15 @@ public class DefensaProyecto {
         this.semestre = semestre;
     }
 
+    public EstadoDefensa getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoDefensa estado) {
+        this.estado = estado;
+    }
+
     public List<ParticipanteDefensa> getParticipantes() {
-        return participantes;
+        return Collections.unmodifiableList(participantes);
     }
 }

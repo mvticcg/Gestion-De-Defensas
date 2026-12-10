@@ -1,4 +1,4 @@
-package elpepe.cl.examenfinal;
+package cl.gestiondefensas;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
